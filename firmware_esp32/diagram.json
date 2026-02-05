@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "author": "Alexandru Zamfira",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": -10,
+      "left": -10,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": 150,
+      "left": -20,
+      "attrs": {
+        "temperature": "24.5",
+        "humidity": "45"
+      }
+    },
+    {
+      "type": "wokwi-bmp280",
+      "id": "bmp1",
+      "top": 160,
+      "left": 220,
+      "attrs": {
+        "pressure": "1013"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:3V3",
+      "dht1:VCC",
+      "red"
+    ],
+    [
+      "esp:GND.1",
+      "dht1:GND",
+      "black"
+    ],
+    [
+      "esp:15",
+      "dht1:SDA",
+      "green"
+    ],
+    [
+      "esp:3V3",
+      "bmp1:VCC",
+      "red"
+    ],
+    [
+      "esp:GND.2",
+      "bmp1:GND",
+      "black"
+    ],
+    [
+      "esp:21",
+      "bmp1:SDA",
+      "blue"
+    ],
+    [
+      "esp:22",
+      "bmp1:SCL",
+      "blue"
+    ]
+  ]
+}
